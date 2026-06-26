@@ -1,0 +1,104 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-crimson: var(--crimson);
+  --color-crimson-deep: var(--crimson-deep);
+  --color-ink: var(--ink);
+  --color-bone: var(--bone);
+  --color-acid: var(--acid);
+  --color-ash: var(--ash);
+  --color-border: var(--border);
+  --font-display: "Bebas Neue", "Oswald", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --background: oklch(0.05 0 0);
+  --foreground: oklch(0.98 0 0);
+  --crimson: oklch(0.58 0.245 25);
+  --crimson-deep: oklch(0.42 0.22 25);
+  --ink: oklch(0.12 0 0);
+  --bone: oklch(0.96 0.01 80);
+  --acid: oklch(0.92 0.19 100);
+  --ash: oklch(0.55 0 0);
+  --border: oklch(1 0 0 / 12%);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background: #050505; color: var(--color-foreground); }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    cursor: none;
+  }
+  ::selection { background: #E60026; color: #fff; }
+  h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: 0.01em; }
+}
+
+@utility clip-slash {
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+}
+@utility clip-shard {
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+@utility clip-tag {
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 92% 100%, 0 100%);
+}
+@utility clip-arrow {
+  clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%);
+}
+@utility text-stroke {
+  -webkit-text-stroke: 2px #ffffff;
+  color: transparent;
+}
+@utility text-stroke-red {
+  -webkit-text-stroke: 2px #E60026;
+  color: transparent;
+}
+
+@utility bg-halftone {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+@utility bg-halftone-red {
+  background-image: radial-gradient(circle, rgba(230,0,38,0.55) 1.5px, transparent 1.8px);
+  background-size: 10px 10px;
+}
+@utility bg-noise {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@utility bg-stripes {
+  background-image: repeating-linear-gradient(135deg, #E60026 0 14px, #050505 14px 28px);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -2px); }
+  80% { transform: translate(1px, 2px); }
+}
+@utility animate-glitch { animation: glitch 0.4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
